@@ -2932,3 +2932,168 @@ img.img-fallback {
 .nav-link {
   white-space: nowrap;
 }
+
+/* =========================================================
+   V3 BESPOKE CREST & LAPTOP NAVBAR
+   ========================================================= */
+.logo-mark,
+.preloader-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.logo-mark {
+  width: 44px;
+  height: 44px;
+}
+
+.preloader-mark {
+  width: 124px;
+  height: 124px;
+}
+
+.brand-crest {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.logo {
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-text {
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.logo-text strong {
+  white-space: nowrap;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.logo-text small {
+  white-space: nowrap;
+  margin-top: 5px;
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  line-height: 1;
+}
+
+.navbar .nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1480px;
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: 48px;
+  gap: 32px;
+}
+
+.navbar .nav-actions,
+.navbar .nav-actions .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.navbar .nav-actions {
+  align-items: center;
+}
+
+.navbar .nav-links {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.navbar .nav-links ul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 28px;
+}
+
+.navbar .nav-link {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.is-active {
+  color: #75603C;
+}
+
+.mobile-drawer {
+  overflow-y: auto;
+}
+
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .navbar .nav-inner {
+    padding-inline: 32px;
+    gap: 24px;
+  }
+
+  .navbar .nav-links ul {
+    gap: 24px;
+  }
+
+  .navbar .nav-link {
+    font-size: 0.875rem;
+  }
+
+  .logo-text strong {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .navbar .nav-links {
+    display: none;
+  }
+
+  .navbar .menu-toggle {
+    display: flex;
+  }
+
+  .navbar .nav-inner {
+    padding-inline: 32px;
+    gap: 24px;
+  }
+
+  .navbar.is-drawer-open {
+    z-index: 1003;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar .nav-inner {
+    padding-inline: 16px;
+    gap: 12px;
+  }
+
+  .navbar .nav-actions .btn-sm {
+    display: none;
+  }
+
+  .logo {
+    gap: 10px;
+  }
+}

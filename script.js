@@ -133,25 +133,66 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function initActiveNav() {
-    const sectionIds = ['home', 'practice', 'attorneys', 'results', 'testimonials', 'faq', 'contact'];
-    const sections = sectionIds
-      .map(id => document.getElementById(id))
-      .filter(section => section !== null);
+    const sections = [
+      ['home', ''],
+      ['about', ''],
+      ['practice', 'practice'],
+      ['attorneys', 'attorneys'],
+      ['process', 'process'],
+      ['results', 'results'],
+      ['estimator', 'results'],
+      ['insights', 'insights'],
+      ['testimonials', 'testimonials'],
+      ['faq', 'faq'],
+      ['contact', 'contact']
+    ].map(([id, nav]) => ({ element: document.getElementById(id), nav }))
+      .filter(section => section.element !== null);
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setActiveNav(entry.target.id);
+    let queued = false;
+
+    const update = () => {
+      queued = false;
+      const navbar = $('#navbar');
+      const marker = (navbar ? navbar.offsetHeight : 80) + 80;
+      let current = '';
+
+      sections.forEach(section => {
+        if (section.element.getBoundingClientRect().top <= marker) {
+          current = section.nav;
         }
       });
-    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
 
-    sections.forEach(section => observer.observe(section));
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom && window.scrollY > 0) {
+        current = 'contact';
+      }
+
+      setActiveNav(current);
+    };
+
+    const requestUpdate = () => {
+      if (!queued) {
+        queued = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    window.addEventListener('load', update);
+    update();
   }
 
   function setActiveNav(sectionId) {
     $$('.nav-link').forEach(link => {
-      link.classList.toggle('is-active', link.getAttribute('href') === '#' + sectionId);
+      const active = link.getAttribute('href') === '#' + sectionId;
+      link.classList.toggle('is-active', active);
+
+      if (active) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
     });
   }
 
@@ -177,6 +218,12 @@ document.addEventListener('DOMContentLoaded', () => {
     $$('.mobile-link').forEach(link => {
       link.addEventListener('click', closeMobileDrawer);
     });
+
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', event => {
+      if (event.matches && $('#mobile-drawer').classList.contains('is-open')) {
+        closeMobileDrawer();
+      }
+    });
   }
 
   function openMobileDrawer() {
@@ -185,6 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#mobile-drawer').classList.add('is-open');
     $('#drawer-overlay').classList.add('is-open');
     toggle.classList.add('is-active');
+    $('#navbar').classList.add('is-drawer-open');
     toggle.setAttribute('aria-expanded', 'true');
     toggle.setAttribute('aria-label', 'Close menu');
     document.body.classList.add('menu-open');
@@ -196,6 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#mobile-drawer').classList.remove('is-open');
     $('#drawer-overlay').classList.remove('is-open');
     toggle.classList.remove('is-active');
+    $('#navbar').classList.remove('is-drawer-open');
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Open menu');
     document.body.classList.remove('menu-open');
