@@ -8,10 +8,20 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- Luxury intro curtain -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <span class="preloader-mark">VS</span>
+      <span class="preloader-name">Vance &amp; Sterling</span>
+      <span class="preloader-line"></span>
+    </div>
+  </div>
+  <noscript><style>.preloader{display:none}</style></noscript>
 
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -31,7 +41,9 @@
           <li><a href="#home" class="nav-link">Home</a></li>
           <li><a href="#practice" class="nav-link">Practice Areas</a></li>
           <li><a href="#attorneys" class="nav-link">Attorneys</a></li>
+          <li><a href="#process" class="nav-link">Process</a></li>
           <li><a href="#results" class="nav-link">Case Results</a></li>
+          <li><a href="#insights" class="nav-link">Insights</a></li>
           <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
           <li><a href="#faq" class="nav-link">FAQ</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -47,6 +59,7 @@
         </button>
       </div>
     </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
   </header>
 
   <!-- Mobile drawer -->
@@ -57,8 +70,10 @@
         <li><a href="#home" class="mobile-link">Home</a></li>
         <li><a href="#practice" class="mobile-link">Practice Areas</a></li>
         <li><a href="#attorneys" class="mobile-link">Attorneys</a></li>
+          <li><a href="#process" class="mobile-link">Process</a></li>
         <li><a href="#results" class="mobile-link">Case Results</a></li>
-        <li><a href="#testimonials" class="mobile-link">Testimonials</a></li>
+        <li><a href="#insights" class="mobile-link">Insights</a></li>
+          <li><a href="#testimonials" class="mobile-link">Testimonials</a></li>
         <li><a href="#faq" class="mobile-link">FAQ</a></li>
         <li><a href="#contact" class="mobile-link">Contact</a></li>
       </ul>
@@ -108,7 +123,7 @@
           </ul>
         </div>
 
-        <div class="hero-media">
+        <div class="hero-media" data-parallax="0.06">
           <div class="hero-frame">
             <img src="./images/lawyer-ammad.jpg" alt="Ammad Ali Khan, attorney at Vance &amp; Sterling Legal Counsel, in a bright modern law office" width="864" height="1152" fetchpriority="high">
           </div>
@@ -120,10 +135,36 @@
       </div>
     </section>
 
+
+    <!-- ============ PRESS & RECOGNITION MARQUEE ============ -->
+    <section class="marquee" aria-label="Press and recognition">
+      <p class="marquee-label">Recognized By</p>
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+        <ul class="marquee-group">
+          <li>Chambers Global<span class="marquee-sep" aria-hidden="true">&#10022;</span></li>
+          <li>The Legal 500<span class="marquee-sep" aria-hidden="true">&#10022;</span></li>
+          <li>Financial Times Innovative Lawyers<span class="marquee-sep" aria-hidden="true">&#10022;</span></li>
+          <li>Benchmark Litigation<span class="marquee-sep" aria-hidden="true">&#10022;</span></li>
+          <li>Best Lawyers<span class="marquee-sep" aria-hidden="true">&#10022;</span></li>
+          <li>Martindale-Hubbell AV Preeminent<span class="marquee-sep" aria-hidden="true">&#10022;</span></li>
+        </ul>
+        <ul class="marquee-group" aria-hidden="true">
+          <li>Chambers Global<span class="marquee-sep" aria-hidden="true">&#10022;</span></li>
+          <li>The Legal 500<span class="marquee-sep" aria-hidden="true">&#10022;</span></li>
+          <li>Financial Times Innovative Lawyers<span class="marquee-sep" aria-hidden="true">&#10022;</span></li>
+          <li>Benchmark Litigation<span class="marquee-sep" aria-hidden="true">&#10022;</span></li>
+          <li>Best Lawyers<span class="marquee-sep" aria-hidden="true">&#10022;</span></li>
+          <li>Martindale-Hubbell AV Preeminent<span class="marquee-sep" aria-hidden="true">&#10022;</span></li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ 2. ABOUT ============ -->
     <section class="section section-alt" id="about">
       <div class="container about-grid">
-        <div class="about-media reveal">
+        <div class="about-media reveal" data-parallax="0.05">
           <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=80" alt="Law books and a gavel on a desk in a bright office" loading="lazy" width="1000" height="1200">
           <div class="about-badge">
             <strong data-count="26">0</strong>
@@ -319,6 +360,86 @@
       </div>
     </section>
 
+    <!-- ============ OUR PROCESS ============ -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Our Process</span>
+          <h2 class="section-title">A Considered Path to Resolution</h2>
+          <p class="section-lead">Four deliberate steps, led by a partner from the first conversation to the final outcome.</p>
+        </div>
+
+        <div class="process reveal" id="process-timeline">
+          <div class="process-steps" role="tablist" aria-label="Our process steps">
+            <span class="process-line" aria-hidden="true"><span class="process-line-fill" id="process-line-fill"></span></span>
+          <button type="button" class="process-step is-active" role="tab" id="process-tab-0" data-step="0" aria-selected="true" aria-controls="process-panel-0" tabindex="0">
+            <span class="process-num">01</span>
+            <span class="process-name">Confidential Briefing</span>
+          </button>
+          <button type="button" class="process-step" role="tab" id="process-tab-1" data-step="1" aria-selected="false" aria-controls="process-panel-1" tabindex="-1">
+            <span class="process-num">02</span>
+            <span class="process-name">Strategic Blueprint</span>
+          </button>
+          <button type="button" class="process-step" role="tab" id="process-tab-2" data-step="2" aria-selected="false" aria-controls="process-panel-2" tabindex="-1">
+            <span class="process-num">03</span>
+            <span class="process-name">Precision Advocacy</span>
+          </button>
+          <button type="button" class="process-step" role="tab" id="process-tab-3" data-step="3" aria-selected="false" aria-controls="process-panel-3" tabindex="-1">
+            <span class="process-num">04</span>
+            <span class="process-name">Resolution &amp; Legacy</span>
+          </button>
+          </div>
+
+          <div class="process-panels">
+          <article class="process-panel is-active" role="tabpanel" id="process-panel-0" aria-labelledby="process-tab-0">
+            <span class="process-panel-num" aria-hidden="true">01</span>
+            <span class="eyebrow">Step 01</span>
+            <h3>Confidential Briefing</h3>
+            <p>Every engagement begins with a private, unhurried conversation. We listen carefully, identify what is truly at stake and explain your options in plain language.</p>
+            <ul class="process-list">
+              <li>Private partner consultation</li>
+              <li>Conflict check within 24 hours</li>
+              <li>Clear outline of options and costs</li>
+            </ul>
+          </article>
+          <article class="process-panel" role="tabpanel" id="process-panel-1" aria-labelledby="process-tab-1" hidden>
+            <span class="process-panel-num" aria-hidden="true">02</span>
+            <span class="eyebrow">Step 02</span>
+            <h3>Strategic Blueprint</h3>
+            <p>We design a tailored strategy for your matter, mapping the path ahead, the risks to manage and the milestones that matter, so you always know what comes next.</p>
+            <ul class="process-list">
+              <li>Written strategy and timeline</li>
+              <li>Dedicated team assembled</li>
+              <li>Transparent fee structure</li>
+            </ul>
+          </article>
+          <article class="process-panel" role="tabpanel" id="process-panel-2" aria-labelledby="process-tab-2" hidden>
+            <span class="process-panel-num" aria-hidden="true">03</span>
+            <span class="eyebrow">Step 03</span>
+            <h3>Precision Advocacy</h3>
+            <p>Our attorneys execute the plan with meticulous preparation, whether negotiating across the table, structuring a transaction or advocating in court.</p>
+            <ul class="process-list">
+              <li>Partner-led execution</li>
+              <li>Regular, discreet updates</li>
+              <li>Decisive action at every stage</li>
+            </ul>
+          </article>
+          <article class="process-panel" role="tabpanel" id="process-panel-3" aria-labelledby="process-tab-3" hidden>
+            <span class="process-panel-num" aria-hidden="true">04</span>
+            <span class="eyebrow">Step 04</span>
+            <h3>Resolution &amp; Legacy</h3>
+            <p>We secure the outcome and look beyond it, putting structures in place that protect your interests, your family and your business for years to come.</p>
+            <ul class="process-list">
+              <li>Outcome review with you</li>
+              <li>Ongoing advisory relationship</li>
+              <li>Long-term protection planning</li>
+            </ul>
+          </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ 5. CASE RESULTS ============ -->
     <section class="section section-alt" id="results">
       <div class="container">
@@ -379,6 +500,123 @@
             <p class="metric-num" data-count="620" data-suffix="+">0+</p>
             <h3 class="metric-title">Patents and trademarks secured</h3>
             <p class="metric-desc">Built and defended a global patent and trademark portfolio for a medical device company.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CASE STRATEGY ESTIMATOR ============ -->
+    <section class="section" id="estimator">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Case Strategy Estimator</span>
+          <h2 class="section-title">Plan Your Matter Before We Meet</h2>
+          <p class="section-lead">Select a few details to see the counsel tier, review timeline and team we would recommend for your matter.</p>
+        </div>
+
+        <div class="estimator reveal" id="case-estimator">
+          <form class="estimator-form" id="estimator-form" novalidate>
+            <div class="field">
+              <label for="est-practice">Practice Area</label>
+              <select id="est-practice" name="estPractice">
+                <option value="corporate">Corporate Law</option>
+                <option value="real-estate">Real Estate</option>
+                <option value="family">Family Law</option>
+                <option value="litigation">Civil Litigation</option>
+                <option value="estate">Estate Planning</option>
+                <option value="ip">Intellectual Property</option>
+              </select>
+            </div>
+
+            <fieldset class="seg-group">
+              <legend>Matter Complexity</legend>
+              <div class="seg-options">
+              <label class="seg-option"><input type="radio" name="estComplexity" value="standard" checked><span>Standard</span></label>
+              <label class="seg-option"><input type="radio" name="estComplexity" value="complex"><span>Complex</span></label>
+              <label class="seg-option"><input type="radio" name="estComplexity" value="cross-border"><span>Cross-Border</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="seg-group">
+              <legend>Urgency</legend>
+              <div class="seg-options">
+              <label class="seg-option"><input type="radio" name="estUrgency" value="standard" checked><span>Standard</span></label>
+              <label class="seg-option"><input type="radio" name="estUrgency" value="priority"><span>Priority</span></label>
+              <label class="seg-option"><input type="radio" name="estUrgency" value="urgent"><span>Urgent</span></label>
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="estimator-result" aria-live="polite">
+            <span class="eyebrow">Our Recommendation</span>
+            <h3 id="est-tier">Senior Associate Counsel</h3>
+            <dl class="estimator-metrics">
+              <div>
+                <dt>Initial Review</dt>
+                <dd id="est-turnaround">Within 3 business days</dd>
+              </div>
+              <div>
+                <dt>Dedicated Team</dt>
+                <dd id="est-team">1 Senior Associate &middot; 1 Paralegal</dd>
+              </div>
+            </dl>
+            <p class="estimator-note" id="est-note"></p>
+            <button type="button" class="btn btn-primary" id="estimator-book">Book With These Details</button>
+            <p class="estimator-disclaimer">Estimates are indicative only and confirmed during your confidential consultation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEGAL INSIGHTS ============ -->
+    <section class="section section-alt" id="insights">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Legal Insights &amp; Briefings</span>
+          <h2 class="section-title">Perspective for Decisive Moments</h2>
+          <p class="section-lead">Executive briefings from our partners on the developments shaping our clients' decisions.</p>
+        </div>
+
+        <div class="insights-grid">
+
+          <article class="card insight-card reveal">
+            <div class="insight-top">
+              <span class="insight-pill">Corporate</span>
+              <span class="insight-read">6 min read</span>
+            </div>
+            <h3>Corporate M&amp;A Trends</h3>
+            <p>How shifting deal terms, regulatory scrutiny and earn-outs are reshaping negotiations for buyers and sellers.</p>
+            <div class="insight-foot">
+              <span>By Ammad Ali Khan</span>
+              <button type="button" class="link-btn" data-briefing="ma" aria-haspopup="dialog">Read Briefing</button>
+            </div>
+          </article>
+
+          <article class="card insight-card reveal">
+            <div class="insight-top">
+              <span class="insight-pill">Estate Planning</span>
+              <span class="insight-read">5 min read</span>
+            </div>
+            <h3>Cross-Border Estate Protection</h3>
+            <p>Protecting family wealth held across jurisdictions, from conflicting succession rules to tax exposure.</p>
+            <div class="insight-foot">
+              <span>By Clara Sterling</span>
+              <button type="button" class="link-btn" data-briefing="estate" aria-haspopup="dialog">Read Briefing</button>
+            </div>
+          </article>
+
+          <article class="card insight-card reveal">
+            <div class="insight-top">
+              <span class="insight-pill">Intellectual Property</span>
+              <span class="insight-read">7 min read</span>
+            </div>
+            <h3>AI &amp; IP Strategy</h3>
+            <p>Ownership, licensing and risk questions every company should answer before deploying or training AI systems.</p>
+            <div class="insight-foot">
+              <span>By Marcus Hale</span>
+              <button type="button" class="link-btn" data-briefing="ai" aria-haspopup="dialog">Read Briefing</button>
+            </div>
           </article>
 
         </div>
@@ -540,45 +778,62 @@
           <h2 class="section-title">Book a Confidential Consultation</h2>
           <p class="section-lead">Tell us a little about your matter and a partner will be in touch within one business day.</p>
 
-          <ul class="contact-list">
-            <li>
-              <span class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-              </span>
-              <div>
-                <strong>Office</strong>
-                <address>450 Park Avenue, Suite 1800<br>New York, NY 10022</address>
+          <div class="office-switcher" id="office-switcher">
+            <div class="office-tabs" role="tablist" aria-label="Global offices">
+              <button type="button" class="office-tab is-active" role="tab" id="office-tab-ny" data-office="new-york" aria-selected="true" aria-controls="office-panel">New York</button>
+              <button type="button" class="office-tab" role="tab" id="office-tab-london" data-office="london" aria-selected="false" aria-controls="office-panel" tabindex="-1">London</button>
+              <button type="button" class="office-tab" role="tab" id="office-tab-la" data-office="los-angeles" aria-selected="false" aria-controls="office-panel" tabindex="-1">Los Angeles</button>
+            </div>
+
+            <div class="office-panel" id="office-panel" role="tabpanel" aria-labelledby="office-tab-ny">
+              <div class="office-panel-head">
+                <h3 id="office-city">New York</h3>
+                <span class="office-clock"><span class="pulse-dot" aria-hidden="true"></span>Local time <strong id="office-time">--:--</strong></span>
               </div>
-            </li>
-            <li>
-              <span class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-              </span>
-              <div>
-                <strong>Phone</strong>
-                <a href="tel:+12125550148">+1 (212) 555-0148</a>
-              </div>
-            </li>
-            <li>
-              <span class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-              </span>
-              <div>
-                <strong>Email</strong>
-                <a href="mailto:hello@vancesterling.example">hello@vancesterling.example</a>
-              </div>
-            </li>
-            <li>
-              <span class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              </span>
-              <div>
-                <strong>Hours</strong>
-                <span>Monday &ndash; Friday, 9:00 AM &ndash; 6:00 PM</span>
-              </div>
-            </li>
-          </ul>
-        </div>
+              <ul class="contact-list">
+                <li>
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                  </span>
+                  <div>
+                    <strong>Office</strong>
+                    <address id="office-address">450 Park Avenue, Suite 1800<br>New York, NY 10022</address>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+                  </span>
+                  <div>
+                    <strong>Direct Line</strong>
+                    <a href="tel:+12125550148" id="office-phone">+1 (212) 555-0148</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                  </span>
+                  <div>
+                    <strong>Email</strong>
+                    <a href="mailto:hello@vancesterling.example">hello@vancesterling.example</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  </span>
+                  <div>
+                    <strong>Hours</strong>
+                    <span id="office-hours">Monday &ndash; Friday, 9:00 AM &ndash; 6:00 PM (ET)</span>
+                  </div>
+                </li>
+              </ul>
+              <blockquote class="office-note">
+                <p id="office-note">&ldquo;Our New York partners lead the firm's corporate and litigation practices from the heart of Midtown.&rdquo;</p>
+                <cite id="office-partner">Eleanor Vance, Managing Partner</cite>
+              </blockquote>
+            </div>
+          </div>
 
         <div class="contact-form-card reveal">
           <form class="booking-form" id="booking-form-inline" novalidate>
@@ -673,7 +928,9 @@
           <li><a href="#home">Home</a></li>
           <li><a href="#practice">Practice Areas</a></li>
           <li><a href="#attorneys">Attorneys</a></li>
+          <li><a href="#process">Our Process</a></li>
           <li><a href="#results">Case Results</a></li>
+          <li><a href="#insights">Insights</a></li>
           <li><a href="#testimonials">Testimonials</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -788,6 +1045,25 @@
       <ul class="practice-modal-list" id="practice-modal-list"></ul>
       <div class="modal-actions">
         <button type="button" class="btn btn-primary" data-open-modal="booking-modal">Book Consultation</button>
+        <button type="button" class="btn btn-outline" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ BRIEFING READER MODAL ============ -->
+  <div class="modal" id="briefing-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="briefing-modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog briefing-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close briefing">&times;</button>
+      <div class="briefing-meta">
+        <span class="insight-pill" id="briefing-modal-category">Corporate</span>
+        <span class="insight-read" id="briefing-modal-read">6 min read</span>
+      </div>
+      <h2 id="briefing-modal-title">Briefing</h2>
+      <p class="briefing-byline" id="briefing-modal-byline"></p>
+      <div class="briefing-content" id="briefing-modal-content"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" data-open-modal="booking-modal">Discuss This With Counsel</button>
         <button type="button" class="btn btn-outline" data-close-modal>Close</button>
       </div>
     </div>

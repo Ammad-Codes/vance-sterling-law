@@ -757,3 +757,467 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 });
+
+
+/* =========================================================
+   V2 ULTRA-LUXURY INTERACTIONS
+   ========================================================= */
+
+(function () {
+  'use strict';
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Intro curtain (auto-dismiss, ~550ms fade) ---------- */
+  const preloader = $('#preloader');
+
+  if (preloader) {
+    if (reduceMotion) {
+      preloader.remove();
+    } else {
+      window.setTimeout(() => preloader.classList.add('is-done'), 650);
+      window.setTimeout(() => preloader.remove(), 1300);
+    }
+  }
+
+  /* ---------- Scroll progress + parallax ---------- */
+  const progress = $('#scroll-progress');
+  const parallaxItems = $$('[data-parallax]');
+  let ticking = false;
+
+  function updateScrollEffects() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+
+    if (progress) {
+      const ratio = max > 0 ? Math.min(scrollTop / max, 1) : 0;
+      progress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
+
+    if (!reduceMotion && window.innerWidth > 980) {
+      parallaxItems.forEach(item => {
+        const rect = item.getBoundingClientRect();
+        const center = rect.top + rect.height / 2 - window.innerHeight / 2;
+        const speed = parseFloat(item.dataset.parallax) || 0.05;
+        const shift = Math.max(-40, Math.min(40, -center * speed));
+        item.style.transform = 'translate3d(0, ' + shift.toFixed(2) + 'px, 0)';
+      });
+    } else {
+      parallaxItems.forEach(item => { item.style.transform = ''; });
+    }
+
+    ticking = false;
+  }
+
+  function requestScrollUpdate() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateScrollEffects);
+    }
+  }
+
+  window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+  window.addEventListener('resize', requestScrollUpdate);
+  updateScrollEffects();
+
+  /* ---------- Our Process timeline ---------- */
+  const processSteps = $$('.process-step');
+  const processFill = $('#process-line-fill');
+
+  function selectProcessStep(index, focus) {
+    const total = processSteps.length;
+
+    processSteps.forEach((step, position) => {
+      const active = position === index;
+      step.classList.toggle('is-active', active);
+      step.classList.toggle('is-done', position < index);
+      step.setAttribute('aria-selected', String(active));
+      step.setAttribute('tabindex', active ? '0' : '-1');
+
+      const panel = document.getElementById(step.getAttribute('aria-controls'));
+      if (panel) {
+        panel.hidden = !active;
+        panel.classList.toggle('is-active', active);
+      }
+    });
+
+    if (processFill) {
+      processFill.style.transform = 'scaleX(' + (total > 1 ? index / (total - 1) : 1) + ')';
+    }
+
+    if (focus) processSteps[index].focus();
+  }
+
+  processSteps.forEach((step, index) => {
+    step.addEventListener('click', () => selectProcessStep(index, false));
+
+    step.addEventListener('keydown', event => {
+      let next = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % processSteps.length;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + processSteps.length) % processSteps.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = processSteps.length - 1;
+
+      if (next !== null) {
+        event.preventDefault();
+        selectProcessStep(next, true);
+      }
+    });
+  });
+
+  if (processSteps.length) selectProcessStep(0, false);
+
+  /* ---------- Case Strategy Estimator ---------- */
+  const estimatorForm = $('#estimator-form');
+
+  const PRACTICE_LABELS = {
+    corporate: 'Corporate Law',
+    'real-estate': 'Real Estate',
+    family: 'Family Law',
+    litigation: 'Civil Litigation',
+    estate: 'Estate Planning',
+    ip: 'Intellectual Property'
+  };
+
+  const COMPLEXITY_LABELS = { standard: 'Standard', complex: 'Complex', 'cross-border': 'Cross-Border' };
+  const URGENCY_LABELS = { standard: 'Standard', priority: 'Priority', urgent: 'Urgent' };
+
+  function estimatorValues() {
+    return {
+      practice: $('#est-practice').value,
+      complexity: (estimatorForm.querySelector('input[name="estComplexity"]:checked') || {}).value || 'standard',
+      urgency: (estimatorForm.querySelector('input[name="estUrgency"]:checked') || {}).value || 'standard'
+    };
+  }
+
+  function updateEstimator(animate) {
+    const v = estimatorValues();
+    const score = { standard: 0, complex: 1, 'cross-border': 2 }[v.complexity] +
+      { standard: 0, priority: 1, urgent: 1 }[v.urgency];
+
+    let tier = 'Senior Associate Counsel';
+    let team = '1 Senior Associate \u00b7 1 Paralegal';
+
+    if (score >= 3) {
+      tier = 'Cross-Border Partner Team';
+      team = '2 Partners \u00b7 1 Senior Associate \u00b7 Local Counsel';
+    } else if (score === 2) {
+      tier = 'Partner-Led Counsel';
+      team = '1 Partner \u00b7 1 Senior Associate \u00b7 1 Paralegal';
+    } else if (score === 1) {
+      tier = 'Senior Counsel';
+      team = '1 Senior Counsel \u00b7 1 Associate';
+    }
+
+    if (v.complexity === 'cross-border' && score < 3) {
+      team = '1 Partner \u00b7 1 Senior Associate \u00b7 Local Counsel';
+    }
+
+    const turnaround = {
+      standard: 'Within 3 business days',
+      priority: 'Within 1 business day',
+      urgent: 'Same day, within 4 hours'
+    }[v.urgency];
+
+    $('#est-tier').textContent = tier;
+    $('#est-turnaround').textContent = turnaround;
+    $('#est-team').textContent = team;
+    $('#est-note').textContent = PRACTICE_LABELS[v.practice] + ' \u00b7 ' + COMPLEXITY_LABELS[v.complexity] +
+      ' complexity \u00b7 ' + URGENCY_LABELS[v.urgency] + ' urgency. A partner confirms scope and fees during your consultation.';
+
+    if (animate) {
+      const result = $('.estimator-result');
+      result.classList.remove('is-updating');
+      void result.offsetWidth;
+      result.classList.add('is-updating');
+    }
+  }
+
+  function openBookingPrefilled(practice, summary) {
+    document.querySelectorAll('[data-open-modal="booking-modal"]')[0].click();
+
+    const select = $('#modal-practiceArea');
+    const summaryField = $('#modal-caseSummary');
+    if (select) select.value = practice;
+    if (summaryField) summaryField.value = summary;
+  }
+
+  if (estimatorForm) {
+    estimatorForm.addEventListener('change', () => updateEstimator(true));
+    estimatorForm.addEventListener('submit', event => event.preventDefault());
+    updateEstimator(false);
+
+    $('#estimator-book').addEventListener('click', () => {
+      const v = estimatorValues();
+      const summary = 'Estimator request: ' + PRACTICE_LABELS[v.practice] + ' matter, ' +
+        COMPLEXITY_LABELS[v.complexity].toLowerCase() + ' complexity, ' +
+        URGENCY_LABELS[v.urgency].toLowerCase() + ' urgency. Recommended: ' + $('#est-tier').textContent + '.';
+
+      openBookingPrefilled(v.practice, summary);
+    });
+  }
+
+  /* ---------- Legal Insights briefing reader ---------- */
+  const BRIEFINGS = {
+    ma: {
+      category: 'Corporate',
+      read: '6 min read',
+      title: 'Corporate M&A Trends',
+      byline: 'By Ammad Ali Khan, Founding Partner \u00b7 Executive Briefing',
+      lead: 'Deal-making is becoming more deliberate. Buyers are pricing risk more carefully, and sellers who prepare early are securing better terms.',
+      sections: [
+        ['What is changing', 'Longer diligence periods, more detailed regulatory conditions and a wider use of earn-outs are now common in mid-market transactions. Boards are asking counsel to model downside scenarios before signing.'],
+        ['Where risk concentrates', 'Representations and warranties, purchase price adjustments and regulatory approvals remain the most frequent sources of post-signing disputes.'],
+        ['Practical steps for boards', [
+          'Commission legal and financial diligence before going to market.',
+          'Define walk-away terms and approval thresholds in advance.',
+          'Align earn-out metrics with measures both parties can verify.',
+          'Plan integration and governance changes before closing.'
+        ]]
+      ]
+    },
+    estate: {
+      category: 'Estate Planning',
+      read: '5 min read',
+      title: 'Cross-Border Estate Protection',
+      byline: 'By Clara Sterling, Partner \u00b7 Executive Briefing',
+      lead: 'Families with assets, residences or heirs in more than one country face overlapping rules that can conflict in unexpected ways.',
+      sections: [
+        ['Why one will may not be enough', 'Succession rules, forced heirship regimes and tax treaties differ between jurisdictions. A plan drafted for one country may be ineffective, or create new exposure, in another.'],
+        ['Common pressure points', 'Property ownership structures, beneficiary designations, residency status and the choice of governing law frequently determine how smoothly an estate is administered.'],
+        ['A coordinated approach', [
+          'Map every asset, its location and how it is owned.',
+          'Review existing wills and trusts against each relevant jurisdiction.',
+          'Coordinate local counsel so documents work together.',
+          'Revisit the plan after relocation, marriage or a major acquisition.'
+        ]]
+      ]
+    },
+    ai: {
+      category: 'Intellectual Property',
+      read: '7 min read',
+      title: 'AI & IP Strategy',
+      byline: 'By Marcus Hale, Senior Counsel \u00b7 Executive Briefing',
+      lead: 'Artificial intelligence raises fundamental questions about ownership, licensing and liability. Companies that answer them early protect both innovation and enterprise value.',
+      sections: [
+        ['Ownership and inventorship', 'Whether AI-assisted output can be protected, and by whom, depends on the human contribution involved and the terms of the tools and data used.'],
+        ['Contracts and data rights', 'Licences, vendor agreements and training-data arrangements should clearly allocate rights to inputs, models and outputs, and set limits on reuse.'],
+        ['Building an AI-ready IP program', [
+          'Inventory AI tools, training data and generated outputs.',
+          'Update employment and contractor agreements to cover AI-assisted work.',
+          'Review vendor terms for ownership and indemnity gaps.',
+          'Document human contributions to support future protection.'
+        ]]
+      ]
+    }
+  };
+
+  function openBriefing(key) {
+    const data = BRIEFINGS[key];
+    const modal = $('#briefing-modal');
+    if (!data || !modal) return;
+
+    $('#briefing-modal-category').textContent = data.category;
+    $('#briefing-modal-read').textContent = data.read;
+    $('#briefing-modal-title').textContent = data.title;
+    $('#briefing-modal-byline').textContent = data.byline;
+
+    const content = $('#briefing-modal-content');
+    content.innerHTML = '';
+
+    const lead = document.createElement('p');
+    lead.className = 'briefing-lead';
+    lead.textContent = data.lead;
+    content.appendChild(lead);
+
+    data.sections.forEach(([heading, body]) => {
+      const h = document.createElement('h3');
+      h.textContent = heading;
+      content.appendChild(h);
+
+      if (Array.isArray(body)) {
+        const ul = document.createElement('ul');
+        body.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          ul.appendChild(li);
+        });
+        content.appendChild(ul);
+      } else {
+        const p = document.createElement('p');
+        p.textContent = body;
+        content.appendChild(p);
+      }
+    });
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('menu-open');
+    const closeBtn = modal.querySelector('.modal-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeBriefing() {
+    const modal = $('#briefing-modal');
+    if (!modal || !modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('menu-open');
+  }
+
+  let briefingTrigger = null;
+
+  $$('[data-briefing]').forEach(button => {
+    button.addEventListener('click', () => {
+      briefingTrigger = button;
+      openBriefing(button.dataset.briefing);
+    });
+  });
+
+  const briefingModal = $('#briefing-modal');
+
+  if (briefingModal) {
+    $$('[data-close-modal]', briefingModal).forEach(closer => {
+      closer.addEventListener('click', () => {
+        closeBriefing();
+        if (briefingTrigger) briefingTrigger.focus();
+      });
+    });
+
+    document.addEventListener('keydown', event => {
+      if (!briefingModal.classList.contains('is-open')) return;
+
+      if (event.key === 'Escape') {
+        closeBriefing();
+        if (briefingTrigger) briefingTrigger.focus();
+      }
+
+      if (event.key === 'Tab') {
+        const focusable = $$('button, a[href]', briefingModal).filter(el => el.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    // "Discuss This With Counsel" hands off to the booking modal.
+    $$('[data-open-modal="booking-modal"]', briefingModal).forEach(button => {
+      button.addEventListener('click', closeBriefing, true);
+    });
+  }
+
+  /* ---------- Global Offices switcher ---------- */
+  const OFFICES = {
+    'new-york': {
+      city: 'New York',
+      tz: 'America/New_York',
+      address: '450 Park Avenue, Suite 1800<br>New York, NY 10022',
+      phone: '+1 (212) 555-0148',
+      tel: '+12125550148',
+      hours: 'Monday \u2013 Friday, 9:00 AM \u2013 6:00 PM (ET)',
+      note: '\u201cOur New York partners lead the firm\u2019s corporate and litigation practices from the heart of Midtown.\u201d',
+      partner: 'Eleanor Vance, Managing Partner'
+    },
+    london: {
+      city: 'London',
+      tz: 'Europe/London',
+      address: '1 Finsbury Avenue, Level 6<br>London EC2M 2PF, United Kingdom',
+      phone: '+44 20 7555 0192',
+      tel: '+442075550192',
+      hours: 'Monday \u2013 Friday, 9:00 AM \u2013 6:00 PM (GMT)',
+      note: '\u201cFrom London we advise clients on cross-border transactions, real estate and international estate planning.\u201d',
+      partner: 'Ammad Ali Khan, Founding Partner'
+    },
+    'los-angeles': {
+      city: 'Los Angeles',
+      tz: 'America/Los_Angeles',
+      address: '1999 Avenue of the Stars, Suite 2800<br>Los Angeles, CA 90067',
+      phone: '+1 (310) 555-0176',
+      tel: '+13105550176',
+      hours: 'Monday \u2013 Friday, 8:30 AM \u2013 5:30 PM (PT)',
+      note: '\u201cOur Los Angeles team supports founders, creators and technology companies with IP and corporate counsel.\u201d',
+      partner: 'Marcus Hale, Senior Counsel'
+    }
+  };
+
+  const officeTabs = $$('.office-tab');
+  let currentOffice = 'new-york';
+
+  function updateOfficeTime() {
+    const timeEl = $('#office-time');
+    if (!timeEl) return;
+
+    try {
+      timeEl.textContent = new Intl.DateTimeFormat('en-US', {
+        timeZone: OFFICES[currentOffice].tz,
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      }).format(new Date());
+    } catch (error) {
+      timeEl.textContent = '--:--';
+    }
+  }
+
+  function selectOffice(key, animate) {
+    const office = OFFICES[key];
+    if (!office) return;
+
+    currentOffice = key;
+
+    officeTabs.forEach(tab => {
+      const active = tab.dataset.office === key;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+      tab.setAttribute('tabindex', active ? '0' : '-1');
+      if (active) $('#office-panel').setAttribute('aria-labelledby', tab.id);
+    });
+
+    $('#office-city').textContent = office.city;
+    $('#office-address').innerHTML = office.address;
+    const phone = $('#office-phone');
+    phone.textContent = office.phone;
+    phone.setAttribute('href', 'tel:' + office.tel);
+    $('#office-hours').textContent = office.hours;
+    $('#office-note').textContent = office.note;
+    $('#office-partner').textContent = office.partner;
+    updateOfficeTime();
+
+    if (animate) {
+      const panel = $('#office-panel');
+      panel.classList.remove('is-switching');
+      void panel.offsetWidth;
+      panel.classList.add('is-switching');
+    }
+  }
+
+  officeTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectOffice(tab.dataset.office, true));
+
+    tab.addEventListener('keydown', event => {
+      let next = null;
+      if (event.key === 'ArrowRight') next = (index + 1) % officeTabs.length;
+      if (event.key === 'ArrowLeft') next = (index - 1 + officeTabs.length) % officeTabs.length;
+      if (next !== null) {
+        event.preventDefault();
+        selectOffice(officeTabs[next].dataset.office, true);
+        officeTabs[next].focus();
+      }
+    });
+  });
+
+  if (officeTabs.length) {
+    selectOffice('new-york', false);
+    window.setInterval(updateOfficeTime, 30000);
+  }
+})();
